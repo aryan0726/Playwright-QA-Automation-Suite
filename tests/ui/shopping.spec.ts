@@ -27,9 +27,19 @@ test.describe('Shopping Workflow Tests', () => {
 
     await inventory.openCart();
 
-    await expect(
-      page.locator('.inventory_item_name')
-    ).toHaveText('Sauce Labs Backpack');
+    // Verify navigation to the cart page
+    await expect(page).toHaveURL(/cart\.html/);
+
+    // Scope the locator to cart items
+    const cartItems = page.locator(
+      '.cart_item .inventory_item_name'
+    );
+
+    await expect(cartItems).toHaveCount(1);
+
+    await expect(cartItems).toHaveText(
+      'Sauce Labs Backpack'
+    );
   });
 
   test('TC06 - Remove product from shopping cart', async ({ page }) => {
